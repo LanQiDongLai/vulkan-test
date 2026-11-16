@@ -2,7 +2,17 @@ cmake_minimum_required(VERSION 3.20)
 project(main VERSION 0.0.1 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(${PROJECT_NAME} main.cpp)
+add_executable(${PROJECT_NAME}
+    main.cpp
+    src/app.cpp
+    src/context.cpp
+    src/swapchain.cpp
+    src/pipeline.cpp
+    src/resources.cpp
+    src/renderer.cpp
+)
+
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 find_package(Vulkan REQUIRED)
 find_package(SDL2 REQUIRED)
