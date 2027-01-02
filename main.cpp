@@ -1,4 +1,5 @@
 #include <SDL2/SDL.h>
+#include "app.h"
 
 int main(int argc, char* argv[]) {
     SDL_Init(SDL_INIT_VIDEO);
@@ -6,6 +7,7 @@ int main(int argc, char* argv[]) {
     SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
     bool is_open = true;
     SDL_Event event;
+    App app;
     while(is_open) {
         while (SDL_PollEvent(&event)) {
             if(event.type == SDL_QUIT) {
